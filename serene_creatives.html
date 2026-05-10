@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serene Stoic Creative — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f3ef;
+    --off-white: #ece9e3;
+    --warm-gray: #b8b2a8;
+    --accent: #c8a96e;
+    --accent-light: #e8d5b0;
+    --short: #c8a96e;
+    --long: #1a5fad;
+    --breakdown: #6a1b9a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    border-bottom: 1px solid rgba(200,169,110,0.2);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,95,173,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(52px, 8vw, 120px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.25s;
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    margin-top: 40px;
+    font-size: 15px;
+    color: var(--warm-gray);
+    max-width: 480px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-stats {
+    margin-top: 60px;
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.55s;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+
+  .hero-divider {
+    width: 60px; height: 1px;
+    background: var(--accent);
+    margin: 48px 0;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.65s;
+  }
+
+  .hero-cta {
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+  }
+
+  .cta-btn:hover {
+    background: var(--accent);
+    color: var(--black);
+  }
+
+  /* ── FORMAT NAV ── */
+  .format-nav {
+    padding: 32px 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .format-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--warm-gray);
+    background: transparent;
+  }
+
+  .format-pill:hover, .format-pill.active {
+    color: var(--black);
+    border-color: transparent;
+  }
+
+  .format-pill[data-cat="all"]:hover,
+  .format-pill[data-cat="all"].active { background: var(--accent); color: var(--black); }
+  .format-pill[data-cat="short"]:hover,
+  .format-pill[data-cat="short"].active { background: var(--short); color: var(--black); }
+  .format-pill[data-cat="long"]:hover,
+  .format-pill[data-cat="long"].active { background: var(--long); color: #fff; }
+  .format-pill[data-cat="breakdown"]:hover,
+  .format-pill[data-cat="breakdown"].active { background: var(--breakdown); color: #fff; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    padding: 64px 60px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--warm-gray);
+    padding-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .section-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── VIDEOS GRID ── */
+  .videos-grid {
+    padding: 48px 60px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: 2px;
+  }
+
+  /* ── VIDEO CARD ── */
+  .video-card {
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.05);
+    overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.2s ease;
+  }
+
+  .video-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .video-card[data-cat="short"] { --cat-color: var(--short); }
+  .video-card[data-cat="long"]  { --cat-color: var(--long); }
+  .video-card[data-cat="breakdown"] { --cat-color: var(--breakdown); }
+
+  .video-card .card-top-bar {
+    height: 2px;
+    background: var(--cat-color);
+  }
+
+  /* ── THUMBNAIL AREA ── */
+  .video-thumb {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 */
+    background: #1a1a1a;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .video-thumb iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+    display: none;
+  }
+
+  .video-thumb .thumb-placeholder {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+  }
+
+  .thumb-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    border: 2px solid rgba(200,169,110,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    transition: all 0.2s ease;
+  }
+
+  .thumb-icon svg {
+    width: 22px; height: 22px;
+    fill: var(--accent);
+    margin-left: 3px;
+  }
+
+  .video-thumb:hover .thumb-icon {
+    border-color: var(--accent);
+    background: rgba(200,169,110,0.1);
+    transform: scale(1.08);
+  }
+
+  .thumb-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* when a real embed is set */
+  .video-thumb.has-embed .thumb-placeholder { display: none; }
+  .video-thumb.has-embed iframe { display: block; }
+
+  /* ── CARD BODY ── */
+  .card-meta {
+    padding: 20px 24px 24px;
+  }
+
+  .cat-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 1px;
+    margin-bottom: 10px;
+    background: color-mix(in srgb, var(--cat-color) 15%, transparent);
+    color: var(--cat-color);
+  }
+
+  .vid-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.3;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .vid-client {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .vid-desc {
+    font-size: 12px;
+    color: var(--warm-gray);
+    line-height: 1.5;
+  }
+
+  .card-footer {
+    padding: 12px 24px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .vid-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.1em;
+  }
+
+  .watch-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s ease;
+  }
+
+  .watch-link:hover { gap: 10px; }
+
+  .watch-link svg {
+    width: 12px; height: 12px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 2;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .section-divider {
+    height: 1px;
+    margin: 0 60px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* ── TESTIMONIAL SECTION ── */
+  .testimonials-section {
+    padding: 80px 60px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .section-intro {
+    margin-bottom: 48px;
+  }
+
+  .section-intro-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .section-intro-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
+  .testimonials-placeholder {
+    border: 1px dashed rgba(200,169,110,0.2);
+    padding: 60px 40px;
+    text-align: center;
+    border-radius: 2px;
+  }
+
+  .placeholder-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+    opacity: 0.4;
+  }
+
+  .placeholder-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 8px;
+  }
+
+  .placeholder-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 48px 60px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    color: var(--warm-gray);
+  }
+
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: rgba(200,169,110,0.3); border-radius: 2px; }
+
+  /* ════════════════════════════════
+     MOBILE RESPONSIVE
+  ════════════════════════════════ */
+  @media (max-width: 768px) {
+    .hero {
+      padding: 60px 24px 60px;
+      min-height: auto;
+      padding-top: 80px;
+    }
+
+    .hero-stats {
+      gap: 28px;
+      margin-top: 40px;
+    }
+
+    .stat-num { font-size: 28px; }
+
+    .format-nav {
+      padding: 20px 24px;
+      gap: 6px;
+      position: sticky;
+      top: 0;
+    }
+
+    .format-pill {
+      font-size: 9px;
+      padding: 6px 12px;
+    }
+
+    .section-header {
+      padding: 48px 24px 0;
+      gap: 16px;
+    }
+
+    .videos-grid {
+      padding: 32px 24px 60px;
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .section-divider {
+      margin: 0 24px;
+    }
+
+    .testimonials-section {
+      padding: 60px 24px;
+    }
+
+    footer {
+      padding: 32px 24px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .card-meta {
+      padding: 16px 20px 20px;
+    }
+
+    .card-footer {
+      padding: 10px 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding: 72px 20px 48px; }
+    .format-nav { padding: 16px 20px; }
+    .videos-grid { padding: 24px 20px 48px; }
+    .section-header { padding: 40px 20px 0; }
+    .section-divider { margin: 0 20px; }
+    .testimonials-section { padding: 48px 20px; }
+    footer { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">Serene Stoic Creative · Video Portfolio · 2026</div>
+  <h1 class="hero-title">
+    Serene Stoic
+    <span>Creative.</span>
+  </h1>
+  <p class="hero-sub">Short form, long form, and breakdowns — content built for coaches and creators who want to grow online.</p>
+  <div class="hero-divider"></div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num" id="stat-total">—</span><span class="stat-label">Total Videos</span></div>
+    <div class="stat"><span class="stat-num">03</span><span class="stat-label">Categories</span></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Client Focus</span></div>
+  </div>
+  <div style="margin-top:32px;opacity:0;animation:fadeUp 0.8s ease forwards 0.7s">
+    <button class="cta-btn" onclick="document.getElementById('contact-modal').style.display='flex'">Get in touch →</button>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div id="contact-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:999;align-items:center;justify-content:center;padding:24px;" onclick="if(event.target===this)this.style.display='none'">
+    <div style="background:#161616;border:1px solid rgba(200,169,110,0.25);padding:48px 40px;max-width:420px;width:100%;position:relative;border-radius:2px;">
+      <button onclick="document.getElementById('contact-modal').style.display='none'" style="position:absolute;top:16px;right:20px;background:none;border:none;color:var(--warm-gray);font-size:22px;cursor:pointer;line-height:1;">×</button>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;">Get in Touch</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:28px;line-height:1;letter-spacing:-0.02em;margin-bottom:32px;">Let's work<br><span style="color:var(--accent)">together.</span></div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <a href="tel:+917985412903" style="display:flex;align-items:center;gap:14px;padding:16px 20px;border:1px solid rgba(255,255,255,0.08);text-decoration:none;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(200,169,110,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+          <span style="font-size:18px;">📞</span>
+          <div>
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--warm-gray);margin-bottom:4px;">Phone</div>
+            <div style="font-family:'Syne',sans-serif;font-weight:600;font-size:15px;color:var(--white);">+91 79854 12903</div>
+          </div>
+        </a>
+        <a href="mailto:serenestoics1@gmail.com" style="display:flex;align-items:center;gap:14px;padding:16px 20px;border:1px solid rgba(255,255,255,0.08);text-decoration:none;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(200,169,110,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+          <span style="font-size:18px;">✉️</span>
+          <div>
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--warm-gray);margin-bottom:4px;">Email</div>
+            <div style="font-family:'Syne',sans-serif;font-weight:600;font-size:15px;color:var(--white);">serenestoics1@gmail.com</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAT NAV -->
+<nav class="format-nav">
+  <button class="format-pill active" data-cat="all">All Videos</button>
+  <button class="format-pill" data-cat="short">Short Form</button>
+  <button class="format-pill" data-cat="long">Long Form</button>
+  <button class="format-pill" data-cat="breakdown">Bottom of Funnel</button>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main id="main-content"></main>
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Serene Stoic Creative</div>
+  <div class="footer-note">Video Portfolio 2026</div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════
+//  VIDEO DATA
+//  HOW TO ADD YOUR VIDEOS:
+//  1. For Google Drive: get the file ID from the share link
+//     e.g. https://drive.google.com/file/d/FILE_ID_HERE/view
+//     Then set embedUrl: "https://drive.google.com/file/d/FILE_ID_HERE/preview"
+//  2. For YouTube: set embedUrl: "https://www.youtube.com/embed/VIDEO_ID"
+//  3. For Vimeo: set embedUrl: "https://player.vimeo.com/video/VIDEO_ID"
+//  Leave embedUrl as "" to show the play placeholder
+// ══════════════════════════════════════════════════
+
+const CATEGORIES = [
+  { id: 'short',     name: 'Short Form',       num: '01', color: 'var(--short)' },
+  { id: 'long',      name: 'Long Form',         num: '02', color: 'var(--long)' },
+  { id: 'breakdown', name: 'Bottom of Funnel',    num: '03', color: 'var(--breakdown)' },
+];
+
+const VIDEOS = [
+
+  // ── SHORT FORM ──
+  {
+    cat: 'short',
+    num: 1,
+    title: 'Short Form Video 01',
+    client: 'Client Name',
+    desc: 'Add a one-line description of this video here.',
+    embedUrl: 'https://drive.google.com/file/d/1stjzdJPPPHU3AkkxmWlW3Dz6sCOX2B_F/preview',
+    watchUrl: 'https://drive.google.com/file/d/1stjzdJPPPHU3AkkxmWlW3Dz6sCOX2B_F/view',
+  },
+  {
+    cat: 'short',
+    num: 2,
+    title: 'Short Form Video 02',
+    client: 'Client Name',
+    desc: 'Add a one-line description of this video here.',
+    embedUrl: 'https://drive.google.com/file/d/16eyR2BIjboWr1ML-v_yuLFBgwkplA4DU/preview',
+    watchUrl: 'https://drive.google.com/file/d/16eyR2BIjboWr1ML-v_yuLFBgwkplA4DU/view',
+  },
+  {
+    cat: 'short',
+    num: 3,
+    title: 'Short Form Video 03',
+    client: 'Client Name',
+    desc: 'Add a one-line description of this video here.',
+    embedUrl: 'https://drive.google.com/file/d/1I5tbi1vSQ-YNM2_Go_OPP2S5xfE6Y-jX/preview',
+    watchUrl: 'https://drive.google.com/file/d/1I5tbi1vSQ-YNM2_Go_OPP2S5xfE6Y-jX/view',
+  },
+  {
+    cat: 'short',
+    num: 4,
+    title: 'Short Form Video 04',
+    client: 'Client Name',
+    desc: 'Add a one-line description of this video here.',
+    embedUrl: 'https://drive.google.com/file/d/1lHLsVDJQyp-RPT0LZ47f0tmYsjPGSh3k/preview',
+    watchUrl: 'https://drive.google.com/file/d/1lHLsVDJQyp-RPT0LZ47f0tmYsjPGSh3k/view',
+  },
+  {
+    cat: 'short',
+    num: 5,
+    title: 'Short Form Video 05',
+    client: 'Client Name',
+    desc: 'Add a one-line description of this video here.',
+    embedUrl: 'https://drive.google.com/file/d/1defSWFJoAz8sP-S4xC0mYb78yEzEPVjp/preview',
+    watchUrl: 'https://drive.google.com/file/d/1defSWFJoAz8sP-S4xC0mYb78yEzEPVjp/view',
+  },
+
+  // ── LONG FORM ──
+  {
+    cat: 'long',
+    num: 1,
+    title: 'Long Form Video 01',
+    client: 'Client Name',
+    desc: 'Add a one-line description of this video here.',
+    embedUrl: 'https://drive.google.com/file/d/1XU4r6lQ2qB8BqRSpYlNuRYkvhDDCBa-Y/preview',
+    watchUrl: 'https://drive.google.com/file/d/1XU4r6lQ2qB8BqRSpYlNuRYkvhDDCBa-Y/view',
+  },
+  {
+    cat: 'long',
+    num: 2,
+    title: 'Long Form Video 02',
+    client: 'Client Name',
+    desc: 'Add a one-line description of this video here.',
+    embedUrl: 'https://drive.google.com/file/d/193IraCkvbDrBklOL14YJ31gqxDY-mDFZ/preview',
+    watchUrl: 'https://drive.google.com/file/d/193IraCkvbDrBklOL14YJ31gqxDY-mDFZ/view',
+  },
+  {
+    cat: 'long',
+    num: 3,
+    title: 'Long Form Video 03',
+    client: 'Client Name',
+    desc: 'Add a one-line description of this video here.',
+    embedUrl: 'https://drive.google.com/file/d/1TtpsdD80vYISwyEZXoBWZqWFk-Kz0EAO/preview',
+    watchUrl: 'https://drive.google.com/file/d/1TtpsdD80vYISwyEZXoBWZqWFk-Kz0EAO/view',
+  },
+
+  // ── BREAKDOWNS / MOF ──
+  {
+    cat: 'breakdown',
+    num: 1,
+    title: 'Bottom of Funnel 01',
+    client: 'Client Name',
+    desc: 'Add a one-line description of this video here.',
+    embedUrl: 'https://drive.google.com/file/d/15OqSMMJNokCea7WfHp7B54ZhT6Bo45c3/preview',
+    watchUrl: 'https://drive.google.com/file/d/15OqSMMJNokCea7WfHp7B54ZhT6Bo45c3/view',
+  },
+  {
+    cat: 'breakdown',
+    num: 2,
+    title: 'Bottom of Funnel 02',
+    client: 'Client Name',
+    desc: 'Add a one-line description of this video here.',
+    embedUrl: 'https://drive.google.com/file/d/1Oo1k8VIuEL-uyhIUniCPTJN5lSunVpCT/preview',
+    watchUrl: 'https://drive.google.com/file/d/1Oo1k8VIuEL-uyhIUniCPTJN5lSunVpCT/view',
+  },
+  {
+    cat: 'breakdown',
+    num: 3,
+    title: 'Bottom of Funnel 03',
+    client: 'Client Name',
+    desc: 'Add a one-line description of this video here.',
+    embedUrl: 'https://drive.google.com/file/d/10gwi2FxVykPGWLTIA6RvCjBLER8Yp81Z/preview',
+    watchUrl: 'https://drive.google.com/file/d/10gwi2FxVykPGWLTIA6RvCjBLER8Yp81Z/view',
+  },
+];
+
+// ── RENDER VIDEO CARD ──
+function renderCard(vid) {
+  const hasEmbed = vid.embedUrl && vid.embedUrl.trim() !== '';
+  const hasLink  = vid.watchUrl && vid.watchUrl.trim() !== '';
+  const padNum   = String(vid.num).padStart(2, '0');
+
+  const catLabels = { short: 'Short Form', long: 'Long Form', breakdown: 'Bottom of Funnel' };
+
+  return `
+    <div class="video-card" data-cat="${vid.cat}">
+      <div class="card-top-bar"></div>
+      <div class="video-thumb${hasEmbed ? ' has-embed' : ''}" data-embed="${vid.embedUrl || ''}">
+        ${hasEmbed
+          ? `<iframe src="${vid.embedUrl}" allowfullscreen allow="autoplay"></iframe>`
+          : `<div class="thumb-placeholder">
+              <div class="thumb-icon">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="thumb-label">Paste embed URL to activate</div>
+            </div>`
+        }
+      </div>
+      <div class="card-meta">
+        <span class="cat-tag">${catLabels[vid.cat]}</span>
+        <div class="vid-title">${vid.title}</div>
+        ${vid.client ? `<div class="vid-client">${vid.client}</div>` : ''}
+        <div class="vid-desc">${vid.desc}</div>
+      </div>
+      <div class="card-footer">
+        <span class="vid-num">${padNum}</span>
+        ${hasLink
+          ? `<a href="${vid.watchUrl}" target="_blank" rel="noopener" class="watch-link">
+               Watch
+               <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+             </a>`
+          : `<span class="watch-link" style="opacity:0.3;cursor:default">
+               Add link
+               <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+             </span>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+// ── RENDER ALL SECTIONS ──
+const main = document.getElementById('main-content');
+let html = '';
+
+CATEGORIES.forEach(cat => {
+  const catVids = VIDEOS.filter(v => v.cat === cat.id);
+  if (!catVids.length) return;
+
+  html += `
+    <div class="section-header" data-cat-section="${cat.id}">
+      <span class="section-num">${cat.num}</span>
+      <h2 class="section-name" style="color:${cat.color}">${cat.name}</h2>
+    </div>
+    <div class="videos-grid" data-cat-grid="${cat.id}">
+      ${catVids.map(renderCard).join('')}
+    </div>
+    <div class="section-divider" data-cat-div="${cat.id}"></div>
+  `;
+});
+
+main.innerHTML = html;
+
+// ── UPDATE STAT ──
+document.getElementById('stat-total').textContent = String(VIDEOS.length).padStart(2, '0');
+
+// ── FILTER ──
+const pills = document.querySelectorAll('.format-pill');
+pills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    pills.forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    const cat = pill.dataset.cat;
+
+    document.querySelectorAll('[data-cat-section]').forEach(el => {
+      el.style.display = (cat === 'all' || el.dataset.catSection === cat) ? '' : 'none';
+    });
+    document.querySelectorAll('[data-cat-grid]').forEach(el => {
+      el.style.display = (cat === 'all' || el.dataset.catGrid === cat) ? '' : 'none';
+    });
+    document.querySelectorAll('[data-cat-div]').forEach(el => {
+      el.style.display = (cat === 'all' || el.dataset.catDiv === cat) ? '' : 'none';
+    });
+
+    // testimonials: show only on all
+    const tSection = document.getElementById('testimonials-section');
+    if (tSection) tSection.style.display = cat === 'all' ? '' : 'none';
+  });
+});
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.video-card').forEach(card => observer.observe(card));
+</script>
+</body>
+</html>
